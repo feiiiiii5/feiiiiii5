@@ -1,44 +1,24 @@
 ### Hi, I'm Fei
 
-I am an independent developer and open-source contributor focusing on AI evaluation, red-teaming, and agent tooling. I also study Cyber Science and Technology at Sun Yat-sen University.
+I'm an independent developer and a Cyber Science and Technology student at Sun Yat-sen University. I work on AI evaluation and tools for agents. I'm an [Area Reviewer for feedback functions and metrics in TruLens](https://github.com/truera/trulens/blob/main/MAINTAINERS.md#area-reviewers).
 
-My primary research and engineering interest is **silent failures in evaluation pipelines**—cases where an eval harness, LLM judge, or RL reward function hits an underlying fault but still returns a plausible, normal-looking score.
+When a model scores zero, did it get the answer wrong or did the checker fail? In [RewardFail](https://github.com/feiiiiii5/rewardfail), I reproduced a case where moving the same failed check to a different row changed the outcome. In one position, the answer got a zero with no error flag. In another, the whole batch failed.
 
-* **Open Source:** [412 merged PRs across 87 repositories](YOUR_LINK_HERE) (as of Nov 2026), primarily across LLM evaluation, observability, and structured generation.
-* **Maintainer / Reviewer:** Area Reviewer for feedback functions and metrics in [TruLens](https://github.com/truera/trulens).
-* **Active Ecosystems:** PyRIT · Opik · TruLens · Inspect · Rhesis · OpenInference · Pandera
+### Projects
 
----
+- [TokenReceipt](https://github.com/feiiiiii5/tokenreceipt) checks whether a model server reports the probability of the token it actually sampled.
+- [failroute](https://github.com/feiiiiii5/failroute) flags Python exception handlers that might make a failed operation look successful.
+- [QuantCore](https://github.com/feiiiiii5/QuantCore) is a local workbench for testing and comparing trading strategies on Chinese A-shares. The backtesting engine is written in C++20.
+- [ReleaseFloor](https://github.com/feiiiiii5/releasefloor) checks the architectures and runtime requirements recorded in ELF and Mach-O files without running them.
 
-### Selected Contributions
+### A few patches I've contributed
 
-| PR | Impact & Mechanism |
-| :--- | :--- |
-| **[Inspect Evals #2132](LINK)** | Preserved individual attempt outcomes in HLE calibration so averaging repeated runs no longer masks high-confidence incorrect answers. |
-| **[Opik #8152](LINK)** | Fixed G-Eval score field resolution and mapped multi-token scores (e.g., `10`) to their correct log-probabilities. |
-| **[PyRIT #3125](LINK)** | Enforced literal key comparisons for metadata filters on SQLite and Azure SQL, preventing dotted keys from matching or deleting unintended records. |
-| **[xgrammar #834](LINK)** | Allowed valid short arrays in JSON Schema `prefixItems` without permitting subsequent items to skip positional validation. |
-| **[Serena #2030](LINK)** | Made pending requests fail immediately upon language server write errors instead of hanging until timeout. |
+- [Inspect Evals #2132](https://github.com/UKGovernmentBEIS/inspect_evals/pull/2132) keeps each attempt separate when measuring calibration on Humanity's Last Exam. Averaging first could hide a confidently wrong answer.
+- [Opik #8152](https://github.com/comet-ml/opik/pull/8152) finds the score in a G-Eval response by its content, even when a score like `10` spans two tokens.
+- [PyRIT #3125](https://github.com/microsoft/PyRIT/pull/3125) treats dots in metadata keys literally when looking up or removing records.
+- [xgrammar #834](https://github.com/mlc-ai/xgrammar/pull/834) lets a JSON array end before it fills every `prefixItems` slot while still checking each item against the right schema.
+- [Serena #2030](https://github.com/oraios/serena/pull/2030) returns an error immediately if a write to the language server fails. The caller used to wait for a timeout.
 
-> **Note on workflow:** I use coding agents in my development loop. I manually triage issues, define acceptance criteria, verify root causes, and rigorously audit and test all generated patches before submitting PRs and addressing maintainer review.
+I use coding agents for much of the implementation and testing. I choose the issues, decide what a fix needs to cover, review the patches and work through feedback with maintainers.
 
----
-
-### Research & Projects
-
-**Silent Failures & Reliability**
-* **[rewardfail](LINK)** — Empirical study and prototype fix on how math-checker failures in RL reward code silently degrade into zero rewards or batch crashes depending on exception boundaries. *(Code, experiments & non-peer-reviewed preprint)*
-* **[failroute](LINK)** — Static analysis CLI for Python that flags exception handlers capable of masking runtime failures behind normal-looking return values. *(Tooling & non-peer-reviewed preprint)*
-
-**Systems & Tooling**
-* **[QuantCore](LINK)** — Local-first A-share research and backtesting workbench powered by a C++20 execution engine and zero-copy `pybind11` bindings.
-* **[releasefloor](LINK)** — Static inspector that verifies recorded runtime requirements (ELF/Mach-O headers, target architectures) across release archives without binary execution.
-
----
-
-### Stack & Contact
-
-* **Languages & Core:** Python, C++20, `pybind11`, SQL
-* **AI & Eval Infra:** Inspect, TruLens, Opik, PyRIT, OpenInference
-
-Found a bug in one of my tools or want to talk about eval reliability? Feel free to open an issue in the respective repo or reach out on [LinkedIn](YOUR_LINKEDIN_URL).
+You can find my [merged pull requests](https://github.com/search?q=author%3Afeiiiiii5+is%3Apr+is%3Amerged&type=pullrequests) on GitHub or reach me on [LinkedIn](https://www.linkedin.com/in/yufeiyang-chen-a2167143b/).
