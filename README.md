@@ -1,17 +1,11 @@
-### Hi, I'm Fei
+### Hey, I'm Fei 👋
 
-Open source contributor · [TruLens Area Reviewer](https://github.com/truera/trulens/blob/main/MAINTAINERS.md#area-reviewers)
+I'm an undergrad at Sun Yat-sen University. Mostly into AI evals and trustworthy AI.
 
-**Projects**
+I use coding agents every day, so I've got opinions on which model I'd trust to track down a weird bug. The leaderboards don't always agree with me.
 
-- [RewardFail](https://github.com/feiiiiii5/rewardfail) · RL reward verification
-- [TokenReceipt](https://github.com/feiiiiii5/tokenreceipt) · LLM inference reliability
-- [failroute](https://github.com/feiiiiii5/failroute) · Python static analysis
-- [QuantCore](https://github.com/feiiiiii5/QuantCore) · A-share strategy backtesting
-- [ReleaseFloor](https://github.com/feiiiiii5/releasefloor) · Binary compatibility checks
+Sometimes the bug's in the leaderboard. I [fixed one](https://github.com/truera/trulens/pull/2905) in [TruLens](https://github.com/truera/trulens) where two perfect scores averaged out to 0.33. Turns out we were averaging `1`, `1`, and `-1` ("couldn't parse the judge's reply"). I'm an [Area Reviewer](https://github.com/truera/trulens/blob/main/MAINTAINERS.md#area-reviewers) there for feedback functions and metrics.
 
-**Selected contributions**
-
-[Opik #8152](https://github.com/comet-ml/opik/pull/8152) · [Inspect Evals #2132](https://github.com/UKGovernmentBEIS/inspect_evals/pull/2132) · [PyRIT #3125](https://github.com/microsoft/PyRIT/pull/3125) · [xgrammar #834](https://github.com/mlc-ai/xgrammar/pull/834) · [Serena #2030](https://github.com/oraios/serena/pull/2030)
+I also contribute to [Microsoft PyRIT](https://github.com/microsoft/PyRIT). In one test, the model's agreement with human reviewers jumped from 0.086 to 0.828. Same ratings, just repeated 10x. The [metric I added](https://github.com/microsoft/PyRIT/pull/4181) compares the median human and model ratings for each response, so you get 0.086 either way.
 
 [Merged pull requests](https://github.com/search?q=author%3Afeiiiiii5+is%3Apr+is%3Amerged&type=pullrequests) · [LinkedIn](https://www.linkedin.com/in/yufeiyang-chen-a2167143b/)
