@@ -1,11 +1,11 @@
 ### Hey, I'm Fei 👋
 
-I'm an undergrad at Sun Yat-sen University. I work on AI evaluation tools and volunteer as an [Area Reviewer](https://github.com/truera/trulens/blob/main/MAINTAINERS.md#area-reviewers) for feedback functions and metrics in [TruLens](https://github.com/truera/trulens).
+I'm an undergrad at Sun Yat-sen University. Mostly into AI evals and trustworthy AI.
 
-I use coding agents every day to reproduce bugs and draft patches. I decide what a fix needs to do, review the code and tests, and work through revisions with maintainers.
+I use coding agents every day, so I've got opinions on which model I'd trust to track down a weird bug. The leaderboards don't always agree with me.
 
-How did two perfect scores average out to 0.33? The TruLens leaderboard counted a third result, `-1`, which meant the judge's reply couldn't be parsed. I [fixed the aggregation](https://github.com/truera/trulens/pull/2905) so a failed parse no longer counts as a score.
+Sometimes the bug's in the leaderboard. I [fixed one](https://github.com/truera/trulens/pull/2905) in [TruLens](https://github.com/truera/trulens) where two perfect scores averaged out to 0.33. Turns out we were averaging `1`, `1`, and `-1` ("couldn't parse the judge's reply"). I'm an [Area Reviewer](https://github.com/truera/trulens/blob/main/MAINTAINERS.md#area-reviewers) there for feedback functions and metrics.
 
-In a [Microsoft PyRIT](https://github.com/microsoft/PyRIT) regression test, repeating the same model ratings ten times raised the reported agreement with human reviewers from 0.086 to 0.828. The [metric I added](https://github.com/microsoft/PyRIT/pull/4181) compares median human and model ratings for each response. It gives 0.086 either way.
+I also contribute to [Microsoft PyRIT](https://github.com/microsoft/PyRIT). In one test, the model's agreement with human reviewers jumped from 0.086 to 0.828. Same ratings, just repeated 10x. The [metric I added](https://github.com/microsoft/PyRIT/pull/4181) compares the median human and model ratings for each response, so you get 0.086 either way.
 
 [Merged pull requests](https://github.com/search?q=author%3Afeiiiiii5+is%3Apr+is%3Amerged&type=pullrequests) · [LinkedIn](https://www.linkedin.com/in/yufeiyang-chen-a2167143b/)
